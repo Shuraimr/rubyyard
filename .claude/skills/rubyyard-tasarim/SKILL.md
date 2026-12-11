@@ -6,12 +6,12 @@ description: rubyyard'da yeni bir ekran, özellik ya da arayüz değişikliği y
 # rubyyard tasarım süreci
 
 Bu süreç kullanıcıyla birlikte oturtuldu. Kısaltma: kullanıcı "facia", "kendini taklit ediyor", "üst üste biniyor" gibi tepkileri tam da bu adımlar atlandığında verdi.
-Önce `CLAUDE.md` (proje kuralları) ve varsa `CLAUDE.local.md` (Figma dosyası, bileşen kimlikleri) okunur. Kullanıcıya her zaman **Türkçe** yazılır.
+Önce `CLAUDE.md` (proje kuralları), `docs/kararlar.md`'nin ilgili bölümü ve `docs/figma-haritasi.md` (Figma dosyası, bileşen kimlikleri) okunur. Kullanıcıya her zaman **Türkçe** yazılır.
 
 ## 0. Kapsamı netleştir (gerekiyorsa sor)
 
 - Kararı kullanıcıya ait olan, tahminle verilemeyecek seçimler (özelliğin türü, kim erişir, kim oluşturur, premium mu) **AskUserQuestion** ile sorulur: 2–4 seçenek, önerilen ilk sırada "(Önerilen)".
-- Cevaplar hemen `CLAUDE.md`'deki yol haritası / ilgili bölüme yazılır (sonraki oturumlar bilsin).
+- Cevaplar hemen `docs/kararlar.md`'nin ilgili bölümüne yazılır (eski karar değiştiyse üstüne yazılır); ertelenen işler `CHECKLIST.md`'ye eklenir.
 
 ## 1. Düşün: bilgi mimarisi (ekran çizmeden önce)
 
@@ -28,7 +28,7 @@ Bu düşünce Figma'da yeni bir sayfanın ilk panosu olarak çizilir ("NN · Kon
 
 ## 2. Tasarla: Figma
 
-- Dosya ve bileşen kimlikleri `CLAUDE.local.md`'de. Her yeni iş **yeni sayfa** (`06 · …`, `07 · …`).
+- Dosya ve bileşen kimlikleri `docs/figma-haritasi.md`'de (yeni sayfa açınca oraya ekle). Her yeni iş **yeni sayfa** (`06 · …`, `07 · …`).
 - `use_figma` öncesi `figma-use` ve `figma-generate-design` skill'leri okunur; `create_session` ile oturum açılır.
 - Renkler **yalnızca değişkenlere bağlı** (Renk koleksiyonu, Koyu/Açık modları); mevcut bileşenlerin örnekleri kullanılır (Buton, Durum çipi, Menü öğesi, Metrik kartı, Seçici, ikonlar).
 - En az: masaüstü ekranı + telefon ekranı; gerekiyorsa tablet, pencereler (dialog), açık menü hâlleri, boş/kilitli hâller. Gerekirse açık tema kopyası (`setExplicitVariableModeForCollection`).
@@ -41,7 +41,7 @@ Bu düşünce Figma'da yeni bir sayfanın ilk panosu olarak çizilir ("NN · Kon
 
 ## 4. Kodla
 
-- Büyük işler alt ajana verilir (`general-purpose`, `model: sonnet`, arka planda). Brif kısa tutulur çünkü genel kurallar `CLAUDE.md`'de: brifte tasarımın kendisi (ölçüler, metinler, durumlar), kullanıcı kararları, yetki kuralları, test listesi ve "seed durumunu geri getir" yer alır.
+- Büyük işler Antigravity (`agy`) ile yaptırılır, Claude alt ajanıyla değil (model ve bayraklar hafızadaki `alt-ajan-antigravity` notunda). Brif kısa tutulur çünkü genel kurallar `CLAUDE.md`'de: brifte tasarımın kendisi (ölçüler, metinler, durumlar), kullanıcı kararları, yetki kuralları, test listesi ve "seed durumunu geri getir" yer alır.
 - Aynı dosyalara dokunan iki iş aynı anda yürütülmez (örn. menü stilleri, rubyyard.js, üst çubuk). Biri bitince diğeri başlar.
 - Küçük düzeltmeler doğrudan yapılır.
 
@@ -50,7 +50,7 @@ Bu düşünce Figma'da yeni bir sayfanın ilk panosu olarak çizilir ("NN · Kon
 Alt ajan "sorun yok" dese bile her biri **kendin** çalıştırılır. Betikler: [olcum.js](olcum.js) (yerleşik tarayıcıda `javascript_tool` ile, oturum açık bir sayfada).
 
 1. Tip kontrolü + ilgili bütün sayfalar 200 (curl + çerez; CLAUDE.md komutları).
-2. **Ulaşılabilirlik tablosu** (`ulasilabilirlik`): her hedef × her ölçek; hedef değerler CLAUDE.md'deki tabloda.
+2. **Ulaşılabilirlik tablosu** (`ulasilabilirlik`): her hedef × her ölçek; hedef değerler `docs/kararlar.md` › Gezinme tablosunda.
 3. **Tekrar sayımı** (aynı betik): kalıcı arayüzde (üst çubuk, sol menü/ray, alt menü, hesap menüsü) aynı hedef 2+ kez → 0 olmalı.
 4. **Yatay taşma** (`tasma`): 375 / 1075 / 1440'ta 0. Taşma varsa `kok-sebep` ile zinciri bul (genelde sütun tanımı olmayan grid → `grid-template-columns: minmax(0,1fr)`).
 5. **Çakışma** (`cakisma`): sahte bildirim çubuğu + bütün sabit öğeler; görünen kutular üst üste binmemeli. Alttaki çubuklar `data-alt-cubuk` taşımalı.
@@ -60,21 +60,22 @@ Alt ajan "sorun yok" dese bile her biri **kendin** çalıştırılır. Betikler:
 
 Bulunan her hata düzeltilir, ölçüm tekrarlanır. Sonuç kullanıcıya **önce/sonra tablosu** ile gösterilir.
 
-## 6. Bağımsız eleştiri (her aşamanın sonunda, yayından önce)
+## 6. Bağımsız eleştiri (büyük bir aşamanın sonunda, bir kez)
 
 Kullanıcının kuralı: işi yapan model kendi işini puanlamaz; zamanla kolaya kaçtığı için **bağımsız bir eleştirmen** puanlar.
 
+Küçük düzeltmelerde çalıştırılmaz.
+
 1. Aşama bitince (kendi doğrulaman tamamlandıktan sonra) **`elestirmen`** alt ajanını başlat: `subagent_type: "elestirmen"` (görünmüyorsa
    `general-purpose` + `model: opus` ve "`.claude/agents/elestirmen.md` dosyasını oku ve tam olarak o ol" talimatı). Brife yalnızca
-   **aşamanın adını, ilgili `CLAUDE.md` karar maddesini ve değişen dosyaların listesini** yaz. Kendi yorumunu, savunmanı ya da "şunlar
+   **aşamanın adını, ilgili `docs/kararlar.md` maddesini ve değişen dosyaların listesini** yaz. Kendi yorumunu, savunmanı ya da "şunlar
    bilerek yapıldı" açıklamalarını **yazma** — eleştirmen bağımsız karar vermeli. Alt ajanın raporu verilebilir ama "raporu doğrulama,
    kendin bul" diye.
 2. Eleştirmenin raporunu kullanıcıya **olduğu gibi** aktar (puan tablosu, bulgular, revizyon listesi). Yumuşatma, eleme, tartışma yok;
    katılmadığın bir bulgu varsa ayrıca ve açıkça "katılmıyorum çünkü…" diye yaz ama bulguyu silme.
 3. **Toplam ≥ 8.0:** aşama tamam, yayına geçilebilir.
    **Toplam < 8.0:** revizyon listesini kullanıcıya sun ve **onay iste** (wrap_up sorusu: "Revizyonu uygulayayım mı?").
-   Onaylanırsa revizyonu uygula (gerekirse alt ajanla), kendi doğrulamanı yap ve **eleştirmeni yeniden çalıştır**; 8'e ulaşana ya da
-   kullanıcı durdurana kadar döngü sürer.
+   Onaylanırsa revizyonu uygula, kendi doğrulamanı yap. Eleştirmeni yeniden çalıştırmak için **kullanıcıya sor**; varsayılan olarak döngüye girme (token).
 4. Her eleştiri sonucunu (aşama, tarih, puan, revizyon sayısı) `docs/elestiri-kaydi.md` dosyasına bir satır olarak ekle.
 
 ## 7. Yayın (yalnızca istendiğinde)

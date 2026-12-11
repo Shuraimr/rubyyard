@@ -1,6 +1,6 @@
 # Figma: yardımcı kod ve bilinen tuzaklar
 
-Dosya anahtarı ve bileşen kimlikleri `CLAUDE.local.md`'de. Her `use_figma` çağrısı ayrı çalışır: yardımcıları her çağrının başında yeniden tanımla, sayfaya `await figma.setCurrentPageAsync(page)` ile bir kez geç.
+Dosya anahtarı ve bileşen kimlikleri `docs/figma-haritasi.md`'de. Her `use_figma` çağrısı ayrı çalışır: yardımcıları her çağrının başında yeniden tanımla, sayfaya `await figma.setCurrentPageAsync(page)` ile bir kez geç.
 
 ## Başlangıç bloğu
 

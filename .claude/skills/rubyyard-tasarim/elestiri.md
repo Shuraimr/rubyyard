@@ -8,7 +8,7 @@ Eleştirmenin görevi tam olarak bunu yakalamak: **kolaya kaçmayı, basitleşti
 
 | # | Ölçüt | Ağırlık | Ne sorulur |
 |---|---|---|---|
-| 1 | **Kullanıcı kararlarına sadakat** | 2 | `CLAUDE.md` yol haritasındaki ve konuşmadan aktarılan kararların hepsi uygulandı mı? Teknik gerekçeyle **sessizce** değiştirilen, daraltılan ya da "sapma" diye geçiştirilen var mı? Her sapma kullanıcıya sorulmuş mu? |
+| 1 | **Kullanıcı kararlarına sadakat** | 2 | `docs/kararlar.md`'deki ve konuşmadan aktarılan kararların hepsi uygulandı mı? Teknik gerekçeyle **sessizce** değiştirilen, daraltılan ya da "sapma" diye geçiştirilen var mı? Her sapma kullanıcıya sorulmuş mu? |
 | 2 | **Kolaya kaçma / eksik iş** | 2 | İstenen kapsamın tamamı mı yapıldı, yoksa en kolay alt kümesi mi? "Sonraya bırakıldı", "kapsam dışı", "yanlış alarm", "kabul edilebilir bulup bıraktım" denilen her şey gerçekten öyle mi? Sorguyu değiştirmemek için kısayol (önbellek, ad ile eşleme, sabit değer) seçilmiş mi ve bu kırılgan mı? |
 | 3 | **Kod doğruluğu ve güvenlik** | 2 | Hata/uç durum: boş, sıfır, eşzamanlı istek, silinmiş kayıt, yetkisiz kullanıcı. Güvenlik: XSS (kullanıcı içeriği HTML'e çevriliyorsa), SQL (`?` yer tutucu), CSRF, sunucu tarafı yetki kontrolü, açık yönlendirme. Transaction gereken yerde var mı? |
 | 4 | **Arayüz standartları** | 1.5 | `SKILL.md` kontrol listesi: tekrar yok, çakışma yok, her ölçekte eşit ulaşım, "AI slop" yok, boş/kilitli/hata hâlleri, 44px dokunma, taşma yok, iki tema, azaltılmış hareket. |
@@ -37,7 +37,7 @@ Eleştirmenin görevi tam olarak bunu yakalamak: **kolaya kaçmayı, basitleşti
 8. **Kırılgan kısayollar:** sorguları değiştirmemek için ad ile önbellekten eşleme (ad değişirse ne olur?), 30 sn önbellek tutarsızlığı, "sessizce varsayılana düşme".
 9. **Unutulan hâller:** boş liste, filtreyle sonuç yok, kilitli, engellenmiş, silinmiş, yetkisiz, JS kapalı.
 10. **Temizlik:** test verisini, geçici dosyayı, açık bırakılan test sunucusunu unutmak; seed puanlarını bozmak.
-11. **Belgeyi güncellememek:** `docs/AKTARIM.md`, `CLAUDE.md` yol haritası, README sürüm satırı.
+11. **Belgeyi güncellememek:** `docs/AKTARIM.md`, `docs/kararlar.md`, `CHECKLIST.md`, README sürüm satırı.
 
 ## Rapor biçimi (Türkçe)
 
